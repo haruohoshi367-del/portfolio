@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星 晴男 | Haruo Hoshi - Portfolio</title>
+  <meta name="description" content="星 晴男（Haruo Hoshi）のポートフォリオ。データサイエンスとWeb開発を軸に、スタートアップで実プロダクトの設計・開発に携わっています。" />
+
+  <!-- ===== Fonts: 標準的なゴシック体 Noto Sans JP（明朝・セリフは使用しない / 最大700） ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- ===== Skill logos: devicon ===== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <style>
+    /* =========================================================
+       Design Tokens — STORES風: 角丸大きめ / 余白たっぷり / 上品な配色
+       ========================================================= */
+    :root {
+      --bg:        #fcfbf8;   /* ほんのり暖かいオフホワイト */
+      --surface:   #ffffff;
+      --ink:       #2b2a33;   /* 黒すぎない濃いグレー */
+      --ink-soft:  #6b6976;
+      --accent:    #ff8a5c;   /* メインのサブカラー: やわらかいコーラル */
+      --accent-2:  #5cc6b3;   /* 2色目: 落ち着いたミントグリーン */
+      --accent-soft:#fff1ea;  /* アクセントの極薄ティント */
+      --line:      #efece4;
+      --shadow-sm: 0 4px 16px rgba(43, 42, 51, .06);
+      --shadow-md: 0 12px 32px rgba(43, 42, 51, .10);
+      --shadow-lg: 0 20px 48px rgba(43, 42, 51, .14);
+      --radius:    28px;
+      --radius-sm: 18px;
+      --maxw:      1080px;
+      --font:      "Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      --font-head: var(--font);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.4; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(var(--maxw), 100% - 48px); margin-inline: auto; }
+
+    section { padding: clamp(72px, 12vw, 130px) 0; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .section-lead { color: var(--ink-soft); font-size: 1.02rem; max-width: 620px; }
+
+    /* =========================================================
+       Hero — 画像を元の比率のまま表示（全画面にしない / オーバーレイ・文字なし）
+       ========================================================= */
+    .hero { width: 100%; }
+    .hero__img {
+      display: block;
+      width: 100%;
+      height: auto;            /* 元の縦横比を保持 */
+      max-height: 70vh;        /* 縦長画面でも収まるよう上限のみ設定 */
+      object-fit: cover;       /* max-height に達した時だけ中央を見せる */
+      object-position: center 40%;
+    }
+    .hero__updated {
+      text-align: right;
+      font-size: .78rem;
+      color: var(--ink-soft);
+      padding: 8px 4px 0;
+      letter-spacing: .04em;
+    }
+
+    /* =========================================================
+       About — 1カラム（テキストが自然に収まる幅に制限）
+       ========================================================= */
+    .about__body { max-width: 720px; }
+    .about p { color: var(--ink-soft); margin-top: 14px; }
+    .about p strong { color: var(--ink); }
+    .about__meta { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
+    .about__meta li { display: flex; gap: 12px; align-items: center; color: var(--ink-soft); }
+    .about__meta .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); flex: none; }
+
+    /* =========================================================
+       Skills — カテゴリ分類 + devicon ロゴアイコン付きカード
+       ========================================================= */
+    .skill-cat { margin-top: 44px; }
+    .skill-cat__head {
+      display: flex; align-items: baseline; gap: 12px;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .skill-cat__head .en { font-size: .82rem; font-weight: 500; letter-spacing: .12em; color: var(--accent); }
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 18px;
+    }
+    .skill {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 24px 22px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s;
+    }
+    .skill:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .skill__icon { font-size: 2.6rem; line-height: 1; }
+    .skill__icon i { color: var(--skill-color, var(--ink)); }
+    .skill__name { font-weight: 700; font-size: 1.02rem; }
+    .skill__note { font-size: .82rem; color: var(--ink-soft); }
+
+    /* =========================================================
+       Projects
+       ========================================================= */
+    .projects__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+      display: flex; flex-direction: column;
+    }
+    .project:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .project--link { cursor: pointer; color: inherit; }
+    .project__link {
+      margin-top: 4px;
+      font-size: .9rem; font-weight: 700; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: gap .25s;
+    }
+    .project--link:hover .project__link { gap: 10px; }
+    .project__banner {
+      height: 168px;
+      /* グラデーションはフォールバック。preview画像が読み込めればその上に重なる */
+      background: linear-gradient(135deg, var(--accent) 0%, #ffb38a 50%, var(--accent-2) 130%);
+      position: relative;
+      overflow: hidden;
+    }
+    .project__banner img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    }
+    /* ホバーで「覗き見」感のズーム */
+    .project:hover .project__banner img { transform: scale(1.05); }
+    /* PDFバナー: 赤背景 + 白の「PDF」文字（画像ではないので軽い明度変化のみ） */
+    .project__banner--pdf {
+      background: #d32f2f;
+      display: grid; place-items: center;
+      transition: background .3s;
+    }
+    .project:hover .project__banner--pdf { background: #e2342c; }
+    .pdf-badge {
+      color: #fff;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-indent: .18em;   /* letter-spacing分の右の余白を相殺して中央に見せる */
+    }
+    .project__body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .project__title { font-size: 1.25rem; font-weight: 700; }
+    .project__desc { color: var(--ink-soft); font-size: .95rem; }
+    .project__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .tag {
+      font-size: .78rem; font-weight: 500;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 5px 13px; border-radius: 999px;
+    }
+
+    /* =========================================================
+       Timeline — 縦型 / JSON配列を map で描画
+       ========================================================= */
+    .timeline { margin-top: 48px; position: relative; padding-left: 8px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+      width: 3px; background: linear-gradient(var(--accent), var(--accent-2)); border-radius: 999px;
+    }
+    .tl-item { position: relative; padding: 0 0 38px 38px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: ""; position: absolute; left: 0; top: 4px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--surface); border: 4px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .tl-item__year {
+      display: inline-block; font-family: var(--font-head); font-weight: 700;
+      color: var(--accent); font-size: .95rem; margin-bottom: 4px;
+    }
+    .tl-item__title { font-weight: 700; font-size: 1.1rem; }
+    .tl-item__desc { color: var(--ink-soft); font-size: .95rem; margin-top: 4px; }
+
+    /* =========================================================
+       Contact / Footer
+       ========================================================= */
+    .contact { text-align: center; }
+    .contact__links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; font-family: var(--font-head);
+      padding: 15px 28px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+    }
+    .btn svg { width: 20px; height: 20px; }
+    .btn:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .btn--primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn--primary:hover { background: #ff7a45; }
+
+    footer { padding: 40px 0; text-align: center; color: var(--ink-soft); font-size: .85rem; border-top: 1px solid var(--line); }
+
+    /* =========================================================
+       Scroll reveal（軽め）
+       ========================================================= */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =========================================================
+       Responsive
+       ========================================================= */
+    @media (max-width: 760px) {
+      section { padding: 72px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================ HERO ============================ -->
+  <header class="hero" id="top">
+    <!-- 盛岡（岩手山・北上川）の風景。差し替える場合は src を変更 -->
+    <img class="hero__img" src="images/morioka_portfolio.jpg" alt="盛岡の風景（岩手山と北上川）" />
+    <p class="hero__updated wrap">2026年5月29日 更新</p>
+  </header>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section id="about" class="about">
+    <div class="wrap about__body reveal">
+      <span class="eyebrow">ABOUT</span>
+      <h2 class="section-title">星 晴男 / Haruo Hoshi</h2>
+      <p><strong>武蔵野大学 データサイエンス学部 データサイエンス学科 3年</strong></p>
+      <p>
+        データサイエンスとWeb開発を軸に、スタートアップで実プロダクトの設計・開発に携わっています。
+        データから価値を引き出す分析力と、それを形にするエンジニアリングの両輪で、
+        ユーザーに届くプロダクトづくりに取り組んでいます。
+      </p>
+      <ul class="about__meta">
+        <li><span class="dot"></span>大学で機械学習・統計を学び、分析からモデリングまで実践している</li>
+        <li><span class="dot"></span>スタートアップでWebプラットフォームを一人で設計・開発</li>
+        <li><span class="dot"></span>フロントエンドからDB設計まで幅広く対応</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ SKILLS ============================ -->
+  <section id="skills" style="background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">SKILLS</span>
+        <h2 class="section-title">技術スタック</h2>
+        <p class="section-lead">データ分析からWebアプリ開発まで、プロダクトを形にするための技術を扱います。</p>
+      </div>
+      <div id="skills-root"></div>
+    </div>
+  </section>
+
+  <!-- ============================ PROJECTS ============================ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">PROJECTS</span>
+        <h2 class="section-title">制作物</h2>
+        <p class="section-lead">作ることだけでなく、ユーザー視点とビジネス視点を取り入れ、本当に良いものをしっかり世の中に広めるところまで意識して取り組んでいます。</p>
+      </div>
+      <div class="projects__grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================ TIMELINE ============================ -->
+  <section id="timeline" style="background: linear-gradient(180deg, var(--bg) 0%, #fff 100%);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">TIMELINE</span>
+        <h2 class="section-title">これまでの歩み</h2>
+        <p class="section-lead">学びと実務の歩みを時系列で。</p>
+      </div>
+      <div class="timeline reveal" id="timeline-list"></div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow">CONTACT</span>
+      <h2 class="section-title">お気軽にご連絡ください</h2>
+      <p class="section-lead" style="margin-inline:auto;">お仕事のご相談・ご質問などお待ちしています。</p>
+      <div class="contact__links">
+        <!-- TODO: 本人のGitHub URLに差し替え -->
+        <a class="btn btn--primary" href="https://github.com/haruohoshi367-del" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 Haruo Hoshi. All rights reserved.</div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       データ駆動: 配列を編集するだけで各セクションを更新できる
+       （将来 Next.js 化する際は、このデータをそのまま JSON / TS に移植可能）
+       ========================================================= */
+
+    // --- Skills: カテゴリごとに分類。devicon クラスとブランドカラーで管理 ---
+    const SKILL_CATEGORIES = [
+      {
+        category: "Frontend", labelJa: "フロントエンド",
+        items: [
+          { name: "TypeScript",   note: "Web開発",      icon: "devicon-typescript-plain",     color: "#3178C6" },
+          { name: "React",        note: "UI開発",       icon: "devicon-react-original",       color: "#61DAFB" },
+          { name: "Next.js",      note: "App Router",   icon: "devicon-nextjs-plain",         color: "#2b2a33" },
+          { name: "Tailwind CSS", note: "スタイリング",  icon: "devicon-tailwindcss-original", color: "#38BDF8" },
+        ],
+      },
+      {
+        category: "Backend", labelJa: "バックエンド",
+        items: [
+          { name: "Python",   note: "データ分析 / 機械学習", icon: "devicon-python-plain",     color: "#3776AB" },
+          { name: "Supabase", note: "BaaS / DB",            icon: "devicon-supabase-plain",   color: "#3FCF8E" },
+          { name: "SQL",      note: "データベース",          icon: "devicon-postgresql-plain", color: "#336791" },
+        ],
+      },
+      {
+        category: "Infrastructure", labelJa: "インフラ",
+        items: [
+          { name: "Vercel",     note: "フロントエンドホスティング", icon: "devicon-vercel-original",   color: "#2b2a33" },
+          { name: "Cloudflare", note: "Pages / エッジ",           icon: "devicon-cloudflare-plain",  color: "#F38020" },
+        ],
+      },
+      {
+        category: "Others", labelJa: "その他",
+        items: [
+          { name: "機械学習",      note: "scikit-learn / PyMC", icon: "devicon-scikitlearn-plain", color: "#F7931E" },
+          { name: "Git / GitHub", note: "バージョン管理",       icon: "devicon-github-original",   color: "#2b2a33" },
+        ],
+      },
+    ];
+
+    // --- Projects: 後から追加できるよう配列で管理（機密情報は含めない粒度） ---
+    // 各要素は任意フィールド tags / pdf / url / preview / bannerType を持てる（無いものは表示しない）
+    //   pdf: "..."          → 「資料を見る →」を表示し、カードクリックでPDFを新規タブで開く
+    //   url: "..."          → 「サイトを見る →」を表示し、カードクリックで外部サイトを新規タブで開く
+    //   preview: "..."      → バナーに中身プレビュー画像を表示（読み込めない時はグラデーションにフォールバック）
+    //   bannerType: "pdf"   → バナーを赤背景＋白「PDF」文字にする（preview画像の代わり）
+    const PROJECTS = [
+      {
+        title: "アートプラットフォームの開発",
+        desc: "アートと企業をつなぐWebプラットフォームを一人で設計・開発。企画・設計から実装まで全体を担当しています。",
+        tags: ["Web開発", "企画・設計"],   // クライアント先の内部情報にあたるため技術名は出さず役割ベースで表現
+        url: "https://www.nanimono-art.jp/",
+        // 方法(A): サイトの og:image（1200x630）を直接表示。確認済みで確実に表示される。
+        // 自前スクショに差し替えたい場合は images/nanimono_preview.jpg を置いてこのパスに変更。
+        preview: "https://www.nanimono-art.jp/images/ogp.jpg",
+      },
+      {
+        title: "サウナの「ととのう」状態を生体情報から数値的に解明",
+        desc: "大学1年次のゼミ（福原ゼミ）でのポスター発表研究。サウナ入浴時の「ととのう」状態を、脳波（Muse2）と心拍数のデータから定量的に可視化・分析し、自律神経の変化プロセスを明らかにした。",
+        tags: ["脳波解析", "データ分析", "ヒートマップ"],
+        pdf: "zemi2.pdf",
+        bannerType: "pdf",   // 画像プレビューの代わりに赤背景＋白「PDF」文字のバナー
+      },
+      // 例: 新しいプロジェクトはここに追記する
+      // { title, desc, tags?, pdf?, url?, preview?（画像）, bannerType?（"pdf"で赤バナー） }
+    ];
+
+    // --- Timeline: 新しい出来事はこの配列に1行足すだけ（上が新しい順） ---
+    const TIMELINE = [
+      {
+        year: "2025年9月",
+        title: "合同会社なにもの（小さな美術館）に参加",
+        desc: "アート×企業のWebプラットフォーム開発を一人で担当。設計から実装・DB構築まで一貫して推進。",
+      },
+      {
+        year: "2024年4月",
+        title: "武蔵野大学 データサイエンス学部 入学",
+        desc: "機械学習・統計・Web開発の基礎を体系的に学習。",
+      },
+      {
+        year: "2024年3月",
+        title: "岩手県立不来方高等学校 卒業",
+        desc: "",
+      },
+      // 例: 新しい歩みはここに追記する
+      // { year: "20XX", title: "...", desc: "..." },
+    ];
+
+    // --- 描画 ---
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+    document.getElementById("skills-root").innerHTML = SKILL_CATEGORIES.map((cat) => `
+      <div class="skill-cat reveal">
+        <h3 class="skill-cat__head">${esc(cat.category)}<span class="en">${esc(cat.labelJa)}</span></h3>
+        <div class="skills__grid">
+          ${cat.items.map((s) => `
+            <div class="skill" style="--skill-color:${s.color}">
+              <div class="skill__icon"><i class="${s.icon}"></i></div>
+              <span class="skill__name">${esc(s.name)}</span>
+              <span class="skill__note">${esc(s.note)}</span>
+            </div>`).join("")}
+        </div>
+      </div>`).join("");
+
+    document.getElementById("projects-grid").innerHTML = PROJECTS.map((p) => {
+      // pdf を優先し、無ければ url。どちらも無ければ通常の（クリック不可な）カード
+      const link = p.pdf ? { href: p.pdf, label: "資料を見る" }
+                 : p.url ? { href: p.url, label: "サイトを見る" }
+                 : null;
+      const tags = p.tags && p.tags.length
+        ? `<div class="project__tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`
+        : "";
+      // バナー: bannerType==="pdf" なら赤背景＋白PDF文字、preview画像があればそれを重ねる、
+      //         どちらも無ければ下地のグラデーション。画像は読み込み失敗時に自身を隠してグラデーションへフォールバック
+      const banner = p.bannerType === "pdf"
+        ? `<div class="project__banner project__banner--pdf"><span class="pdf-badge">PDF</span></div>`
+        : p.preview
+        ? `<div class="project__banner"><img src="${esc(p.preview)}" alt="${esc(p.title)}のプレビュー" loading="lazy" onerror="this.remove()" /></div>`
+        : `<div class="project__banner"></div>`;
+      const inner = `
+        ${banner}
+        <div class="project__body">
+          <h3 class="project__title">${esc(p.title)}</h3>
+          <p class="project__desc">${esc(p.desc)}</p>
+          ${tags}
+          ${link ? `<span class="project__link">${esc(link.label)} <span aria-hidden="true">→</span></span>` : ""}
+        </div>`;
+      return link
+        ? `<a class="project project--link" href="${esc(link.href)}" target="_blank" rel="noopener">${inner}</a>`
+        : `<article class="project">${inner}</article>`;
+    }).join("");
+
+    document.getElementById("timeline-list").innerHTML = TIMELINE.map((t) => `
+      <div class="tl-item">
+        <span class="tl-item__year">${esc(t.year)}</span>
+        <h3 class="tl-item__title">${esc(t.title)}</h3>
+        ${t.desc ? `<p class="tl-item__desc">${esc(t.desc)}</p>` : ""}
+      </div>`).join("");
+
+    /* =========================================================
+       Scroll reveal（軽めのふわっと表示）
+       ========================================================= */
+    // reveal 要素は描画後に追加されるものも含めて監視する
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
