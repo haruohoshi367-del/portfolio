@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nook — 学習時間を記録・可視化するWebアプリ | 星 晴男 Portfolio</title>
+  <meta name="description" content="ポモドーロタイマー・学習記録・分析・コミュニティ機能を備えた、資格勉強のための学習管理Webアプリ。大学の授業課題として制作し、大学のサーバーで公開しています。" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="article">
+      <a class="back" href="../#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        制作物一覧へ戻る
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== タイトル ===== -->
+    <header class="intro">
+      <div class="article reveal">
+        <span class="eyebrow">PROJECT</span>
+        <h1 class="intro__title">Nook — 学習時間を記録・可視化するWebアプリ</h1>
+        <div class="intro__tags">
+          <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span>
+        </div>
+        <div class="intro__actions">
+          <a class="btn btn--primary" href="https://muds.gdl.jp/s2422115/focus" target="_blank" rel="noopener noreferrer">
+            アプリを見る
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>
+            <span class="sr-only">（新しいタブで開きます）</span>
+          </a>
+          <span class="intro__note">※ 利用にはログイン（新規登録）が必要です</span>
+        </div>
+        <div class="cover">
+          <img src="../images/nook_timer.png" alt="Nookのタイマー画面（デモデータで撮影）" width="1049" height="590" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <div class="article">
+      <!-- ===== 概要 ===== -->
+      <section class="block reveal" aria-labelledby="h-overview">
+        <h2 class="block__title" id="h-overview">概要</h2>
+        <p>ポモドーロタイマー・学習記録・分析・コミュニティ機能を備えた、資格勉強のための学習管理Webアプリです。大学の授業課題として制作し、大学のサーバーで公開しています。</p>
+        <div class="callout">
+          <p class="callout__title">ポモドーロ・テクニックとは</p>
+          <p>「25分集中して5分休憩する」を1セットとして繰り返す、一般的な時間管理の方法です。短い区切りで集中を保ちやすく、数セットごとに少し長めの休憩を取ります。Nookでは、集中・短い休憩・長い休憩の時間をそれぞれ設定できます。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>制作</dt><dd>武蔵野大学 データサイエンス学部「専門デプロイメントコースIII」の課題</dd></div>
+          <div><dt>公開</dt><dd>2026年10月、大学のサーバー（Apache + mod_wsgi + PostgreSQL）で公開</dd></div>
+          <div><dt>技術</dt><dd>Python / Flask / PostgreSQL / JavaScript（ビルド工程なし）/ pytest・Playwright / GitHub Actions</dd></div>
+          <div><dt>開発体制</dt><dd>Claude Codeを使用して開発。</dd></div>
+        </dl>
+      </section>
+
+      <!-- ===== 背景・課題 ===== -->
+      <section class="block reveal" aria-labelledby="h-background">
+        <h2 class="block__title" id="h-background">背景・課題</h2>
+        <p>自身の資格勉強をきっかけに、学習時間を測るだけでなく、記録・振り返り・継続までをひとつにしたサービスが欲しいと考えました。</p>
+        <p>授業課題として、自分と数人〜数十人の友人が資格の勉強を記録し、ゆるく見せ合いながら続けられることを目的にしています。大規模なSNSではないため、次の3つを優先しました。</p>
+        <ul class="list">
+          <li>毎日開きたくなる、静かで分かりやすい画面</li>
+          <li>少人数のサービスに必要十分な安全性（公開範囲・ブロック・通報、認証）</li>
+          <li>学習記録を失わないこと</li>
+        </ul>
+      </section>
+
+      <!-- ===== 工夫した点 ===== -->
+      <section class="block reveal" aria-labelledby="h-points">
+        <h2 class="block__title" id="h-points">工夫した点</h2>
+        <ul class="points">
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">1</span><h3 class="point__title">タイマーと学習記録の連携</h3></div>
+            <p>タイマーを始める前に資格・科目・教材を選ぶだけで、集中した時間がそのまま学習記録になります。</p>
+            <p>ポモドーロが終わるたびに入力を求めると集中が途切れるため、続けて行った数回分は「今回の学習」としてまとめ、勉強を切り上げるときに一度だけ、合計時間と内訳を確認してひとことを添える流れにしました。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">2</span><h3 class="point__title">資格・科目別の可視化</h3></div>
+            <p>資格ごとに試験日・目標時間を登録し、科目・教材と結びつけて記録します。分析画面では日別・週別・月別のグラフ、科目別の内訳、資格ごとの目標の進み具合を表示します。</p>
+            <p>複数の資格を並行して勉強していても、どこに時間を使っているかを振り返れるようにするためです。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">3</span><h3 class="point__title">継続しやすいUI</h3></div>
+            <p>1年分のヒートマップと、学習日数・連続日数で積み重ねを見える形にしました。</p>
+            <p>「毎日開きたくなる、静かで分かりやすい画面」を優先し、派手な演出ではなく、落ち着いた配色と少ない操作で使えることを重視しています。キーボード操作（Space・F・Esc）や集中モード、ライト／ダーク表示にも対応しました。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">4</span><h3 class="point__title">コミュニティの公開範囲</h3></div>
+            <p>学習記録の公開範囲は初期値を「自分のみ」にし、学習ごとに「自分のみ／フォロワー／全体」を選べます。学習中の記録は誰にも見えず、終えるときに内容を確認してから公開されます。</p>
+            <p>勉強の記録は人によっては見せたくない情報でもあるため、意図せず公開されないことを優先しました。非公開アカウント・ブロック・通報にも対応しています。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">5</span><h3 class="point__title">記録の正確性</h3></div>
+            <p>残り時間はブラウザで秒数を減らしていくのではなく、サーバーが持つ時刻から計算します。そのため、再読み込み・スリープ・複数タブでも時間がずれず、同じ学習が二重に記録されることもありません。一時停止中の時間は学習時間に含めず、日付をまたいだ学習もそれぞれの日に正しく配分します。</p>
+            <p>「学習記録を失わないこと」を優先した設計です。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 結果・学び ===== -->
+      <section class="block reveal" aria-labelledby="h-results">
+        <h2 class="block__title" id="h-results">結果・学び</h2>
+        <h3 class="block__sub">結果</h3>
+        <ul class="list">
+          <li>2026年10月に大学のサーバーで公開しました。</li>
+          <li>pushのたびに、Pythonのテスト、実際のChromeを使うブラウザテスト、静的チェック、依存関係の脆弱性チェックをGitHub Actionsで自動実行しています。</li>
+          <li>スマートフォンから27インチモニターまで、9種類の画面サイズで横スクロールが出ないことを確認しています。</li>
+        </ul>
+        <h3 class="block__sub">学び</h3>
+        <ul class="list">
+          <li>実装の大部分をAIに任せる分、何を作り何を優先するかを自分で決め、その結果を自動テストと実際の画面で確かめる進め方が重要だと分かりました。</li>
+          <li>大学のサーバーでは他の学生のアプリと同じドメインを共有するため、Cookieの範囲やセキュリティ設定で影響を狭めても、完全には防げない制約が残ることを学びました（解消には専用のホスト名が必要です）。</li>
+        </ul>
+      </section>
+
+      <!-- ===== 今後の展望 ===== -->
+      <section class="block reveal" aria-labelledby="h-future">
+        <h2 class="block__title" id="h-future">今後の展望</h2>
+        <p>試験日から逆算した週間学習計画の自動提案と、予定と実績を比べる機能を追加し、学習計画から振り返りまでを支援するアプリに育てたいと考えています。また、授業内のアプリにとどめず、一般向けのアプリとして公開することも目指しています。</p>
+        <p>いずれも未実装の構想です。一般公開に向けては、アカウント削除機能や専用のホスト名への移行など、現時点で把握している課題の解消も必要です。</p>
+      </section>
+
+      <!-- ===== 画面・資料 ===== -->
+      <section class="block reveal" aria-labelledby="h-shots">
+        <h2 class="block__title" id="h-shots">画面・資料</h2>
+        <p class="block__lead"><span class="pc">矢印ボタンやキーボードの←→で切り替えられます。画像をクリックすると、元の比率のまま拡大して見られます。</span><span class="sp">左右にスワイプするか、矢印ボタンで切り替えられます。画像をタップすると拡大して見られます。</span></p>
+
+        <div class="slider slider--wide" role="region" aria-roledescription="スライダー" aria-label="Nookの画面" tabindex="0">
+          <div class="slider__media">
+            <div class="slider__track">
+              <div class="slide" role="group" aria-roledescription="スライド" aria-label="1 / 4：タイマー">
+                <button type="button" class="shot__zoom" aria-label="「タイマー」の画面を拡大表示">
+                  <img src="../images/nook_timer.webp" alt="タイマー画面。中央に25:00の文字盤、下に勉強する内容・教材・公開範囲の選択と開始ボタン、右に今日の学習時間と記録が並ぶ" width="1280" height="800" decoding="async" />
+                  <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+                </button>
+              </div>
+              <div class="slide" role="group" aria-roledescription="スライド" aria-label="2 / 4：記録">
+                <button type="button" class="shot__zoom" aria-label="「記録」の画面を拡大表示">
+                  <img src="../images/nook_activity.webp" alt="記録画面。総学習時間・学習日数・連続日数と1年分のヒートマップ、資格・科目・教材ごとの学習履歴" width="1280" height="800" loading="lazy" decoding="async" />
+                  <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+                </button>
+              </div>
+              <div class="slide" role="group" aria-roledescription="スライド" aria-label="3 / 4：分析">
+                <button type="button" class="shot__zoom" aria-label="「分析」の画面を拡大表示">
+                  <img src="../images/nook_analytics.webp" alt="ダークモードの分析画面。今日・今週・今月・累計の学習時間、目標線付きの日別グラフ、科目の内訳" width="1280" height="800" loading="lazy" decoding="async" />
+                  <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+                </button>
+              </div>
+              <div class="slide" role="group" aria-roledescription="スライド" aria-label="4 / 4：コミュニティ">
+                <button type="button" class="shot__zoom" aria-label="「コミュニティ」の画面を拡大表示">
+                  <img src="../images/nook_community_phone.webp" alt="スマートフォンのコミュニティ画面。フォロー中のユーザーの学習が、資格・科目・教材といいね・コメント付きで並ぶ" width="390" height="844" loading="lazy" decoding="async" />
+                  <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+                </button>
+              </div>
+            </div>
+            <div class="slider__controls">
+              <button type="button" class="slider__btn" data-slider="prev" aria-label="前の画面へ">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+              </button>
+              <span class="slider__count" aria-hidden="true"><b>1</b> / 4</span>
+              <button type="button" class="slider__btn" data-slider="next" aria-label="次の画面へ">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="slider__texts">
+            <div class="slide-text is-active">
+              <p class="slide-text__num">01 / 04</p>
+              <h3 class="slide-text__title">タイマー</h3>
+              <p>勉強する資格・科目と教材、公開範囲を選んで集中を始める画面です。右側には今日の学習時間と目標の達成度、直近の記録が並び、タイマーの結果がそのまま記録につながることが分かる構成にしています。</p>
+            </div>
+            <div class="slide-text">
+              <p class="slide-text__num">02 / 04</p>
+              <h3 class="slide-text__title">記録</h3>
+              <p>1年分のヒートマップと、総学習時間・学習日数・連続日数で積み重ねを振り返る画面です。下の履歴には資格・科目・教材と公開範囲が表示され、あとから内容を編集できます。</p>
+            </div>
+            <div class="slide-text">
+              <p class="slide-text__num">03 / 04</p>
+              <h3 class="slide-text__title">分析（ダークモード）</h3>
+              <p>日別の学習時間を1日の目標線と並べて表示し、今週・今月・累計と科目ごとの内訳も確認できます。期間は7日間から12か月まで切り替えられます。</p>
+            </div>
+            <div class="slide-text">
+              <p class="slide-text__num">04 / 04</p>
+              <h3 class="slide-text__title">コミュニティ（スマートフォン）</h3>
+              <p>フォローしている人の学習が、資格・科目・教材とともにタイムラインに並びます。いいねとコメントで励まし合えます。表示されるのは、本人が公開範囲を選んだ記録だけです。</p>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite"></p>
+        <p class="shots__note">※ 画面はすべて、ローカルのデモデータで撮影したものです。実在のユーザーのデータは含みません。</p>
+      </section>
+
+      <nav class="bottom-nav" aria-label="ページ移動">
+        <a class="btn" href="../#projects">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          制作物一覧へ戻る
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="article">© 2026 Haruo Hoshi. All rights reserved.</div>
+  </footer>
+
+  <!-- 拡大表示 -->
+  <dialog class="lightbox" aria-label="画像の拡大表示">
+    <button type="button" class="lightbox__close" aria-label="閉じる">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" />
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="project.js"></script>
+</body>
+</html>

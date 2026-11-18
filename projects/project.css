@@ -1,0 +1,362 @@
+/* =========================================================
+   制作物の詳細ページ（projects/*.html）の共通スタイル
+   トップページ（index.html）と同じデザイントークン。色や角丸を変えるときは両方を揃える
+   ========================================================= */
+:root {
+  --bg:          #ffffff;
+  --surface:     #ffffff;
+  --ink:         #2b2a33;
+  --ink-soft:    #6b6976;
+  --accent:      #2585eb;
+  --accent-sky:  #66c6f5;
+  --accent-ink:  #1868c9;
+  --accent-soft: #eaf4ff;
+  --grad-accent: linear-gradient(120deg, var(--accent) 0%, var(--accent-sky) 100%);
+  --line:        #e6ebf2;
+  --shadow-sm:   0 4px 16px rgba(43, 42, 51, .06);
+  --shadow-md:   0 12px 32px rgba(43, 42, 51, .10);
+  --shadow-lg:   0 20px 48px rgba(43, 42, 51, .13);
+  --ease:        cubic-bezier(.2, .8, .2, 1);
+  --radius:      28px;
+  --radius-sm:   18px;
+  --gutter:      clamp(20px, 6vw, 160px);
+  /* 記事の幅: 13インチで約720〜750px、27インチで880px。タイトルから表・画像までこの幅で揃える */
+  --article:     clamp(720px, 52vw, 880px);
+  /* スクリーンショット（縦長のスマホ画面 800:1658）の表示幅。画面の高さに全体が収まる幅にする */
+  --shot-ratio:  .4825;
+  --shot-w:      clamp(220px, min(28vw, (100svh - 220px) * var(--shot-ratio)), 360px);
+  --font:        "Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html:has(.lightbox[open]) { overflow: hidden; }   /* 拡大表示中は背面をスクロールさせない */
+body {
+  font-family: var(--font);
+  font-size: clamp(1rem, .25vw + .75rem, 1.0625rem);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3 { line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }   /* 文節単位で改行 */
+p, li, dd { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.slider:focus-visible { outline: 2px solid rgba(37, 133, 235, .55); outline-offset: 12px; border-radius: 24px; }
+img { display: block; max-width: 100%; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* 中央の1カラム。中の文字は左揃え */
+.article { width: min(var(--article), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: .8rem; font-weight: 700; letter-spacing: .14em;
+  color: var(--accent-ink); background: var(--accent-soft);
+  padding: 6px 16px; border-radius: 999px;
+  margin-bottom: 18px;
+}
+.tag {
+  font-size: .78rem; font-weight: 500;
+  background: var(--accent-soft); color: var(--accent-ink);
+  padding: 5px 13px; border-radius: 999px;
+}
+
+/* ---------- 上部の戻るリンク ---------- */
+.topbar { padding-top: clamp(24px, 3vw, 40px); }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .9rem; font-weight: 700; color: var(--accent-ink);
+  transition: gap .25s var(--ease);
+}
+.back svg { width: 16px; height: 16px; flex: none; }
+.back:hover { gap: 12px; }
+
+/* ---------- タイトル ---------- */
+.intro { padding: clamp(36px, 5vw, 64px) 0 clamp(36px, 4vw, 52px); }
+.intro__title { font-size: clamp(1.6rem, 2.6vw + .6rem, 2.3rem); font-weight: 700; }
+.intro__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.cover {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 本文セクション（見出し・本文の余白はすべて共通） ---------- */
+.block { padding: clamp(36px, 4.5vw, 56px) 0; border-top: 1px solid var(--line); }
+.block__title {
+  font-size: clamp(1.3rem, 1.2vw + .9rem, 1.6rem); font-weight: 700;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.block__title::before {
+  content: ""; width: 6px; height: 1.1em; border-radius: 999px; flex: none;
+  background: var(--grad-accent);
+}
+.block p { color: var(--ink-soft); }
+.block p + p { margin-top: 12px; }
+.block__lead { margin-top: -6px; margin-bottom: 24px; word-break: auto-phrase; }
+.block__lead .sp { display: none; }
+
+.facts {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.facts > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 16px 24px; }
+.facts > div + div { border-top: 1px solid var(--line); }
+.facts dt { font-weight: 700; font-size: .9rem; }
+.facts dd { color: var(--ink-soft); font-size: .95rem; }
+.langs span { white-space: nowrap; }   /* 言語名の途中で改行しない */
+
+/* ---------- 工夫した点: 2×2 のカード（ホバーで軽く浮く） ---------- */
+.points { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.point {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 24px 26px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.point:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(37, 133, 235, .3); }
+.point__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.point__num {
+  display: inline-grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-weight: 700; font-size: .9rem;
+  transition: background .3s, color .3s;
+}
+.point:hover .point__num { background: var(--accent); color: #fff; }
+.point__title { font-size: 1.08rem; font-weight: 700; }
+.point p { font-size: .95rem; }
+.point p + p { margin-top: 8px; }
+
+/* ---------- スクリーンショット: 1枚ずつ切り替えるスライダー ---------- */
+/* PC: 左に画像、右に説明。スマホ: 画像の下に説明 */
+.slider {
+  display: grid;
+  grid-template-columns: var(--shot-w) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.slider__media { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.slider__track {
+  width: var(--shot-w);
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.slider__track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.shot__zoom {
+  display: block; width: 100%; padding: 0; border: 0;
+  background: var(--surface);
+  cursor: zoom-in;
+  position: relative;
+}
+/* 4枚で縦の長さがわずかに違うため、一番縦長の比率の枠に揃え、画像は切らずに上寄せで収める */
+.shot__zoom img { width: 100%; height: auto; aspect-ratio: 800 / 1658; object-fit: contain; object-position: top; background: #fff; }
+.shot__zoom:focus-visible { outline-offset: -3px; border-radius: 20px; }
+.shot__badge {
+  position: absolute; right: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .75rem; font-weight: 700; color: #fff;
+  background: rgba(23, 88, 187, .88);
+  padding: 6px 12px 6px 10px; border-radius: 999px;
+  pointer-events: none;
+  /* 画像の内容に重ねないよう、普段は隠してホバー・キーボード選択時だけ出す */
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .25s, transform .25s var(--ease);
+}
+.shot__zoom:hover .shot__badge, .shot__zoom:focus-visible .shot__badge { opacity: 1; transform: none; }
+.shot__badge svg { width: 14px; height: 14px; }
+
+.slider__controls { display: flex; align-items: center; gap: 16px; }
+.slider__btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, opacity .25s;
+}
+.slider__btn svg { width: 18px; height: 18px; }
+.slider__btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(37, 133, 235, .35); }
+.slider__btn:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.slider__count { font-size: .9rem; font-weight: 700; color: var(--ink-soft); min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.slider__count b { color: var(--accent-ink); }
+
+/* 説明は4つとも同じ場所に重ね、表示中の1つだけ見せる（切り替えても高さが変わらない） */
+.slider__texts { display: grid; }
+.slide-text { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility .35s; }
+.slide-text.is-active { visibility: visible; opacity: 1; }
+.no-js .slide-text:first-child { visibility: visible; opacity: 1; }
+.slide-text__num { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: var(--accent-ink); }
+.slide-text__title { font-size: clamp(1.15rem, .6vw + 1rem, 1.35rem); font-weight: 700; margin: 6px 0 14px; }
+.slide-text p { color: var(--ink-soft); }
+.slide-text p + p { margin-top: 10px; }
+
+.shots__note { color: var(--ink-soft); font-size: .8rem; margin-top: 32px; word-break: auto-phrase; }
+.shots__note + .shots__note { margin-top: 4px; }
+
+/* ---------- タイトル下のリンク（アプリ・サイト・資料へ） ---------- */
+.intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+.intro__note { color: var(--ink-soft); font-size: .85rem; }
+.btn.btn--primary {
+  background: #75b5f3; color: #fff; border-color: transparent;   /* 単色（グラデーションなし） */
+  box-shadow: 0 6px 18px rgba(37, 133, 235, .22);
+  transition: transform .25s var(--ease), box-shadow .25s, background-color .25s;
+}
+.btn.btn--primary:hover { background: #4a9deb; box-shadow: 0 14px 30px rgba(37, 133, 235, .28); }
+
+/* ---------- 補足の囲み（用語の説明・開発体制・研究の限界など） ---------- */
+.callout {
+  margin-top: 24px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+}
+.callout__title { font-size: .95rem; font-weight: 700; color: var(--accent-ink); margin-bottom: 6px; word-break: auto-phrase; }
+.block .callout p { color: var(--ink); font-size: .95rem; }
+.callout .list { margin-top: 8px; }
+.callout .list li { color: var(--ink); }
+
+/* ---------- 本文中の箇条書き ---------- */
+.list { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+.list li { position: relative; padding-left: 20px; color: var(--ink-soft); }
+.list li::before {
+  content: ""; position: absolute; left: 2px; top: .78em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--grad-accent);
+}
+.list strong { color: var(--ink); font-weight: 700; }
+.block__sub { font-size: 1.05rem; font-weight: 700; margin: 28px 0 4px; }
+.block__sub:first-of-type { margin-top: 8px; }
+
+/* 項目が奇数のときは、最後のカードを横いっぱいにして 2×2 の並びを崩さない */
+.points > .point:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---------- 図（グラフなど）: 2列。スマホは1列 ---------- */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.figure__frame {
+  display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: #fff; box-shadow: var(--shadow-sm); cursor: zoom-in; position: relative;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.figure__frame:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(37, 133, 235, .3); }
+.figure__frame img { width: 100%; height: auto; }
+.figure figcaption { margin-top: 10px; font-size: .85rem; color: var(--ink-soft); word-break: auto-phrase; }
+.figure figcaption b { color: var(--ink); }
+.block .after-figures { margin-top: 24px; }
+
+/* ---------- 横長の画面（PCのスクリーンショット）用のスライダー: 画像の下に説明 ---------- */
+.slider--wide { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.slider--wide .slider__media { align-items: stretch; }
+.slider--wide .slider__track { width: 100%; }
+.slider--wide .slider__controls { justify-content: center; }
+/* 画面ごとに縦横比が少し違っても、同じ 16:10 の枠に全体を収める（切らない） */
+.slider--wide .shot__zoom img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; background: #f5f7fa; }
+
+/* ---------- 資料（縦長のポスター）: 左に資料、右に説明 ---------- */
+.doc { display: grid; grid-template-columns: clamp(220px, 30%, 320px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.doc__frame {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  background: #fff; box-shadow: var(--shadow-md); cursor: zoom-in; position: relative;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.doc__frame:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(37, 133, 235, .3); }
+.doc__frame img { width: 100%; height: auto; }
+.figure__frame:hover .shot__badge, .figure__frame:focus-visible .shot__badge,
+.doc__frame:hover .shot__badge, .doc__frame:focus-visible .shot__badge { opacity: 1; transform: none; }
+.doc__text .btn { margin-top: 20px; }
+
+/* ---------- 拡大表示（元の比率のまま画面に収める） ---------- */
+.lightbox {
+  border: 0; padding: 0; background: transparent;
+  max-width: none; max-height: none; width: 100%; height: 100%;
+  margin: 0; inset: 0;
+  overflow: hidden;
+}
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgba(20, 24, 33, .86); }
+.lightbox__figure { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 16px 20px; max-height: 100%; }
+.lightbox__img {
+  width: auto; height: auto;
+  max-width: min(92vw, 1600px);
+  max-height: calc(100dvh - 140px);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.lightbox__caption { color: #fff; font-size: .9rem; font-weight: 500; text-align: center; }
+.lightbox__close {
+  position: fixed; top: 16px; right: 16px;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .12);
+  color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+}
+.lightbox__close:hover { background: rgba(255, 255, 255, .22); }
+.lightbox__close svg { width: 20px; height: 20px; }
+
+/* ---------- 下部 ---------- */
+.bottom-nav { padding: clamp(40px, 5vw, 64px) 0 clamp(56px, 7vw, 96px); text-align: center; border-top: 1px solid var(--line); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px;
+  font-weight: 700; font-size: 1rem; line-height: 1;
+  padding: 15px 30px 15px 26px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn:active { transform: translateY(-1px); }
+
+footer { padding: 40px 0; text-align: center; color: var(--ink-soft); font-size: .85rem; border-top: 1px solid var(--line); }
+
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .slider__track { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .back, .btn, .point, .point__num, .slider__btn, .slide-text, .shot__badge, .figure__frame, .doc__frame { transition: none; }
+  .btn:hover, .btn:active, .point:hover, .slider__btn:hover:not(:disabled), .figure__frame:hover, .doc__frame:hover { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .facts > div { grid-template-columns: 1fr; gap: 2px; padding: 14px 20px; }
+  .points { grid-template-columns: 1fr; }
+  .point { padding: 22px 22px 24px; }
+  .point:hover { transform: none; }
+  /* スマホ・小さいタブレット: 画像の下に説明 */
+  .block__lead .pc { display: none; }
+  .block__lead .sp { display: inline; }
+  .slider { --shot-w: clamp(220px, min(100%, (100svh - 240px) * var(--shot-ratio)), 320px); grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .figures { grid-template-columns: 1fr; }
+  .figure__frame:hover, .doc__frame:hover { transform: none; }
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .doc__frame { max-width: 320px; margin-inline: auto; }
+  .callout { padding: 18px 20px; }
+}

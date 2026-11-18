@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>星 晴男 | Haruo Hoshi - Portfolio</title>
   <meta name="description" content="星 晴男（Haruo Hoshi）のポートフォリオ。データサイエンスとWeb開発を軸に、スタートアップで実プロダクトの設計・開発に携わっています。" />
-  <meta name="theme-color" content="#f8fafd" />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- ===== Favicon: 「星」にちなんだ白い星 × ボタンと同じブルー ===== -->
   <link rel="icon" href="favicon.ico" sizes="32x32" />
@@ -26,7 +26,7 @@
        白とニュートラルを主役に、ブルーはアクセントとして少量だけ使う
        ========================================================= */
     :root {
-      --bg:          #f8fafd;   /* ほんのり青みのあるオフホワイト */
+      --bg:          #ffffff;   /* 背景は純白。カードは線と控えめな影で区別する */
       --surface:     #ffffff;
       --ink:         #2b2a33;   /* 黒すぎない濃いグレー（従来どおり） */
       --ink-soft:    #6b6976;
@@ -46,8 +46,12 @@
       --ease:        cubic-bezier(.2, .8, .2, 1);
       --radius:      28px;
       --radius-sm:   18px;
-      --maxw:        1080px;
-      --section-y:   clamp(64px, 8vw, 104px);
+      /* コンテンツ幅: 画面幅から左右の余白を引いた幅（上限1600px）。
+         13インチ（1280〜1440px）では約1130〜1270px、27インチ（2560px）では1600px */
+      --maxw:        1600px;
+      --gutter:      clamp(20px, 6vw, 160px);
+      --section-y:   clamp(56px, 5.5vw, 96px);   /* セクション同士の間隔（上下で二重にしない） */
+      --card-gap:    clamp(20px, 1.8vw, 32px);
       --font:        "Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     }
 
@@ -59,6 +63,8 @@
       font-family: var(--font);
       color: var(--ink);
       background: var(--bg);
+      /* 16px（〜1440px）→ 17px（1920px〜）。大画面でも文字が小さく見えないようにする */
+      font-size: clamp(1rem, .25vw + .75rem, 1.0625rem);
       line-height: 1.85;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -77,9 +83,15 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    .wrap { width: min(var(--maxw), 100% - 48px); margin-inline: auto; }
+    .wrap { width: min(var(--maxw), 100% - 2 * var(--gutter)); margin-inline: auto; }
 
-    section { padding: var(--section-y) 0; }
+    section { padding: var(--section-y) 0 0; }
+    #about { padding-top: clamp(32px, 3.5vw, 56px); }   /* Hero 直後は少し詰める */
+    #contact { padding-bottom: var(--section-y); }
+
+    /* 日本語が単語の途中で改行されないように（対応ブラウザでは文節単位・行の長さを均等に） */
+    h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
 
     .eyebrow {
       display: inline-block;
@@ -98,7 +110,8 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
-    .section-lead { color: var(--ink-soft); font-size: 1.02rem; max-width: 620px; }
+    /* 本文は読みやすい行長（全角40字前後）に収める */
+    .section-lead { color: var(--ink-soft); font-size: 1.02rem; max-width: 40em; word-break: auto-phrase; }
 
     /* =========================================================
        Hero — 画像を元の比率のまま表示（全画面にしない / オーバーレイ・文字なし）
@@ -123,7 +136,7 @@
     /* =========================================================
        About — 1カラム（テキストが自然に収まる幅に制限）
        ========================================================= */
-    .about__body { max-width: 720px; }
+    .about__body { max-width: 46em; }
     .about p { color: var(--ink-soft); margin-top: 14px; }
     .about p strong { color: var(--ink); }
     .about__meta { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
@@ -137,13 +150,53 @@
     /* =========================================================
        Projects
        ========================================================= */
-    .projects__grid {
-      display: grid;
-      /* min(100%, …) で 360px 幅などの狭い画面でも横にはみ出さない */
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-      gap: 24px;
-      margin-top: 44px;
+    .projects__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .carousel__nav { display: flex; gap: 10px; flex: none; }
+    .carousel__btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface); color: var(--accent-ink);
+      box-shadow: var(--shadow-sm);
+      display: grid; place-items: center; cursor: pointer;
+      transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, opacity .25s;
     }
+    .carousel__btn svg { width: 20px; height: 20px; }
+    .carousel__btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(37, 133, 235, .35); }
+    .carousel__btn:disabled { opacity: .35; cursor: default; box-shadow: none; }
+    .carousel__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* 横一列のカルーセル。カード幅 = 表示幅を「見せたい枚数 + 次のカードの見える割合」で割った値
+       PC: 3枚 + 次の4割 / タブレット: 2枚 + 次の4割 / スマホ: 1枚 + 次の15% */
+    .carousel { position: relative; margin-top: clamp(28px, 3vw, 44px); }
+    .projects__grid {
+      --n: 1; --f: .15;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - var(--n) * var(--card-gap)) / (var(--n) + var(--f)));
+      column-gap: var(--card-gap);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 4px;
+      scrollbar-width: none;
+      /* ホバーで浮くカードと影が切れないよう、内側に余白を取って外側で相殺する */
+      padding: 10px 4px 30px;
+      margin: -10px -4px -30px;
+    }
+    .projects__grid::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px)  { .projects__grid { --n: 2; --f: .4; } }
+    @media (min-width: 1200px) { .projects__grid { --n: 3; --f: .4; } }
+    /* 右端の控えめなグラデーションで「続きがある」ことを示す（クリックは下のカードに通す） */
+    .carousel::before, .carousel::after {
+      content: ""; position: absolute; top: -10px; bottom: -30px; z-index: 1;
+      width: clamp(40px, 5vw, 96px);
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .carousel::after  { right: -4px; background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92)); }
+    .carousel::before { left: -4px;  background: linear-gradient(to left,  rgba(255, 255, 255, 0), rgba(255, 255, 255, .92)); opacity: 0; }
+    .carousel.is-end::after { opacity: 0; }
+    .carousel.is-scrolled::before { opacity: 1; }
+    @media (max-width: 639px) { .carousel__nav { display: none; } }
     .project {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -152,6 +205,8 @@
       box-shadow: var(--shadow-sm);
       transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
       display: flex; flex-direction: column;
+      scroll-snap-align: start;
+      position: relative;   /* 中の読み上げ用テキスト（絶対配置）をカード内に収め、スクロール領域の外へはみ出させない */
     }
     .project--link { cursor: pointer; color: inherit; }
     .project--link:hover {
@@ -193,8 +248,8 @@
       text-indent: .18em;   /* letter-spacing分の右の余白を相殺して中央に見せる */
     }
 
-    .project__body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .project__title { font-size: 1.2rem; font-weight: 700; }
+    .project__body { padding: clamp(20px, 1.7vw, 28px); padding-bottom: clamp(22px, 1.8vw, 30px); display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .project__title { font-size: clamp(1.05rem, .3vw + .95rem, 1.2rem); font-weight: 700; }
     .project__desc { color: var(--ink-soft); font-size: .95rem; }
     .project__note { color: var(--ink-soft); font-size: .8rem; }
     .project__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
@@ -212,13 +267,23 @@
     .project__link svg { width: 15px; height: 15px; flex: none; }
     .project--link:hover .project__link { gap: 10px; }
 
+    /* 同じ行のカードで「画像・タイトル・説明・補足・タグ・リンク」の位置を揃える（subgrid）。
+       未対応ブラウザでは上の flex レイアウト（タグとリンクを下端に寄せる）のまま */
+    @supports (grid-template-rows: subgrid) {
+      .projects__grid { grid-template-rows: repeat(6, auto); row-gap: 0; }
+      .project { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+      .project__body { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+      .project__title { grid-row: 1; margin-bottom: 12px; }
+      .project__desc  { grid-row: 2; margin-bottom: 12px; }
+      .project__note  { grid-row: 3; margin-bottom: 12px; }
+      .project__tags  { grid-row: 4; margin-top: 0; padding-top: 4px; align-self: start; }
+      .project__link  { grid-row: 5; margin-top: 16px; justify-self: start; }
+    }
+
     /* =========================================================
        Timeline — 縦型 / 配列を map で描画
        ========================================================= */
-    .timeline-section {
-      /* 前後のセクションと境目が出ないよう、上下を背景色に溶かす */
-      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 28%, var(--surface) 72%, var(--bg) 100%);
-    }
+    .timeline-section { background: var(--bg); }   /* 背景を純白に統一したため、帯状のグラデーションは廃止 */
     .timeline { margin-top: 48px; position: relative; padding-left: 8px; }
     .timeline::before {
       content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
@@ -237,7 +302,7 @@
       color: var(--accent-ink); font-size: .95rem; margin-bottom: 4px;
     }
     .tl-item__title { font-weight: 700; font-size: 1.1rem; }
-    .tl-item__desc { color: var(--ink-soft); font-size: .95rem; margin-top: 4px; }
+    .tl-item__desc { color: var(--ink-soft); font-size: .95rem; margin-top: 4px; max-width: 46em; }
 
     /* =========================================================
        Contact / Footer
@@ -275,7 +340,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .project, .project__banner img, .project__link, .btn { transition: none; }
+      .project, .project__banner img, .project__link, .btn, .carousel__btn, .carousel::before, .carousel::after { transition: none; }
+      .projects__grid { scroll-behavior: auto; }
       .project--link:hover, .btn:hover, .btn:active { transform: none; }
       .project--link:hover .project__banner img { transform: none; }
     }
@@ -284,10 +350,7 @@
        Responsive
        ========================================================= */
     @media (max-width: 760px) {
-      .wrap { width: min(var(--maxw), 100% - 40px); }
-      .project__body { padding: 22px 22px 24px; }
       .timeline { margin-top: 36px; }
-      .projects__grid { margin-top: 36px; gap: 20px; }
     }
   </style>
 </head>
@@ -325,12 +388,25 @@
     <!-- ============================ PROJECTS ============================ -->
     <section id="projects">
       <div class="wrap">
-        <div class="reveal">
-          <span class="eyebrow">PROJECTS</span>
-          <h2 class="section-title">制作物</h2>
-          <p class="section-lead">作ることだけでなく、ユーザー視点とビジネス視点を取り入れ、本当に良いものをしっかり世の中に広めるところまで意識して取り組んでいます。</p>
+        <div class="projects__head reveal">
+          <div>
+            <span class="eyebrow">PROJECTS</span>
+            <h2 class="section-title">制作物</h2>
+            <p class="section-lead">作ることだけでなく、ユーザー視点とビジネス視点を取り入れ、本当に良いものをしっかり世の中に広めるところまで意識して取り組んでいます。</p>
+          </div>
+          <!-- マウス操作用の前後ボタン（トラックパッドの横スクロール・スワイプにも対応） -->
+          <div class="carousel__nav">
+            <button type="button" class="carousel__btn" data-carousel="prev" aria-controls="projects-grid" aria-label="前の制作物へ">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+            </button>
+            <button type="button" class="carousel__btn" data-carousel="next" aria-controls="projects-grid" aria-label="次の制作物へ">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="projects__grid reveal" id="projects-grid"></div>
+        <div class="carousel reveal">
+          <div class="projects__grid" id="projects-grid" role="region" aria-label="制作物の一覧（横にスクロールできます）"></div>
+        </div>
       </div>
     </section>
 
@@ -387,11 +463,18 @@
     //   note: "..."         → 説明文の下に小さく補足を表示（閲覧条件など）
     const PROJECTS = [
       {
+        title: "宿泊施設向け参加型アート企画｜投票Webサイト",
+        desc: "小さな美術館の企画の一環として、宿泊者がライブペインティングの制作モチーフを選ぶ投票Webサイトを制作。多言語対応やスマートフォンでの操作性を考慮した参加型のアート体験を提供する。",
+        tags: ["Web開発", "多言語対応", "UI設計"],   // クライアント案件のため、なにものと同じく技術名ではなく役割ベースで表現
+        page: "projects/art-voting.html",
+        preview: "images/art_voting_card.webp",   // 投票候補一覧のスクショから鯛のイラストだけを切り出し、16:9の白背景の中央に配置（イラストは無加工）
+        previewAlt: "投票モチーフの候補のひとつ、鯛のイラスト",
+      },
+      {
         title: "Nook — 学習時間を記録・可視化するWebアプリ",
         desc: "大学の授業課題として制作した、資格勉強のための学習記録アプリ。ポモドーロタイマーの記録を資格・科目・教材ごとに管理し、日・週・月別のグラフで可視化。フォローやタイムラインなどのコミュニティ機能も実装。",
         tags: ["Python", "Flask", "PostgreSQL"],
-        url: "https://muds.gdl.jp/s2422115/focus",
-        linkLabel: "アプリを見る",
+        page: "projects/nook.html",           // 詳細ページ（アプリへのリンクは詳細ページに設置）
         preview: "images/nook_timer.png",   // 実アプリをデモデータで撮影した画面（nookリポジトリ docs/screenshots/timer.png を切り抜き）
         previewAlt: "Nookのタイマー画面（デモデータで撮影）",
         note: "※ 利用にはログイン（新規登録）が必要です",
@@ -400,7 +483,7 @@
         title: "アートプラットフォームの開発",
         desc: "アートと企業をつなぐWebプラットフォームを一人で設計・開発。企画・設計から実装まで全体を担当しています。",
         tags: ["Web開発", "企画・設計"],   // クライアント先の内部情報にあたるため技術名は出さず役割ベースで表現
-        url: "https://www.nanimono-art.jp/",
+        page: "projects/tiny-museum.html",    // 詳細ページ（公式HPへのリンクは詳細ページに設置）
         // 方法(A): サイトの og:image（1200x630）を直接表示。確認済みで確実に表示される。
         // 自前スクショに差し替えたい場合は images/nanimono_preview.jpg を置いてこのパスに変更。
         preview: "https://www.nanimono-art.jp/images/ogp.jpg",
@@ -409,12 +492,12 @@
         title: "サウナの「ととのう」状態を生体情報から数値的に解明",
         desc: "大学1年次のゼミ（福原ゼミ）でのポスター発表研究。サウナ入浴時の「ととのう」状態を、脳波（Muse2）と心拍数のデータから定量的に可視化・分析し、自律神経の変化プロセスを明らかにした。",
         tags: ["脳波解析", "データ分析", "ヒートマップ"],
-        pdf: "zemi2.pdf",
+        page: "projects/sauna.html",          // 詳細ページ（PDFへのリンクは詳細ページに設置）
         preview: "images/sauna_research.webp",  // 研究内容（サウナ・脳波・心拍）のイメージイラスト（元PNG 1672x941 を WebP 1200x676 に軽量化）
         previewAlt: "サウナの桶と、脳波・心拍の波形を描いた研究のイメージイラスト",
       },
       // 例: 新しいプロジェクトはここに追記する
-      // { title, desc, tags?, pdf?, url?, linkLabel?, preview?（画像）, previewAlt?, bannerType?（"pdf"で赤バナー）, note? }
+      // { title, desc, tags?, page?（サイト内の詳細ページ）, pdf?, url?, linkLabel?, preview?（画像）, previewAlt?, bannerType?（"pdf"で赤バナー）, note? }
     ];
 
     // --- Timeline: 新しい出来事はこの配列に1行足すだけ（上が新しい順） ---
@@ -443,10 +526,14 @@
 
     // 新しいタブで開くことを示す矢印アイコン
     const EXTERNAL_ICON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>`;
+    // サイト内の詳細ページへ進むことを示す右向き矢印
+    const ARROW_ICON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
 
     document.getElementById("projects-grid").innerHTML = PROJECTS.map((p) => {
       // pdf を優先し、無ければ url。どちらも無ければ通常の（クリック不可な）カード
-      const link = p.pdf ? { href: p.pdf, label: p.linkLabel || "資料を見る" }
+      // page はサイト内の詳細ページ（同じタブで開く）。pdf / url は新しいタブで開く
+      const link = p.page ? { href: p.page, label: p.linkLabel || "詳しく見る", internal: true }
+                 : p.pdf ? { href: p.pdf, label: p.linkLabel || "資料を見る" }
                  : p.url ? { href: p.url, label: p.linkLabel || "サイトを見る" }
                  : null;
       const tags = p.tags && p.tags.length
@@ -466,11 +553,14 @@
           <p class="project__desc">${esc(p.desc)}</p>
           ${p.note ? `<p class="project__note">${esc(p.note)}</p>` : ""}
           ${tags}
-          ${link ? `<span class="project__link">${esc(link.label)}${EXTERNAL_ICON}<span class="sr-only">（新しいタブで開きます）</span></span>` : ""}
+          ${!link ? "" : link.internal
+            ? `<span class="project__link">${esc(link.label)}${ARROW_ICON}</span>`
+            : `<span class="project__link">${esc(link.label)}${EXTERNAL_ICON}<span class="sr-only">（新しいタブで開きます）</span></span>`}
         </div>`;
-      return link
-        ? `<a class="project project--link" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-        : `<article class="project">${inner}</article>`;
+      return !link ? `<article class="project">${inner}</article>`
+        : link.internal
+        ? `<a class="project project--link" href="${esc(link.href)}">${inner}</a>`
+        : `<a class="project project--link" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
     }).join("");
 
     document.getElementById("timeline-list").innerHTML = TIMELINE.map((t) => `
@@ -479,6 +569,40 @@
         <h3 class="tl-item__title">${esc(t.title)}</h3>
         ${t.desc ? `<p class="tl-item__desc">${esc(t.desc)}</p>` : ""}
       </div>`).join("");
+
+    /* =========================================================
+       Projects カルーセル: 前後ボタン・端のグラデーション・ボタンの無効化
+       ========================================================= */
+    (() => {
+      const track = document.getElementById("projects-grid");
+      const carousel = track.closest(".carousel");
+      const prevBtn = document.querySelector('[data-carousel="prev"]');
+      const nextBtn = document.querySelector('[data-carousel="next"]');
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      // 1回の移動量 = カード1枚 + 間隔
+      const step = () => {
+        const card = track.querySelector(".project");
+        return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const x = track.scrollLeft;
+        const atStart = x <= 2, atEnd = x >= max - 2;
+        // 押した結果ボタンが無効になったら、フォーカスを反対側のボタンへ移す
+        if (atStart && document.activeElement === prevBtn && !atEnd) nextBtn.focus();
+        if (atEnd && document.activeElement === nextBtn && !atStart) prevBtn.focus();
+        prevBtn.disabled = atStart;
+        nextBtn.disabled = atEnd;
+        carousel.classList.toggle("is-scrolled", !atStart);
+        carousel.classList.toggle("is-end", atEnd);
+      };
+      const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduce.matches ? "auto" : "smooth" });
+      prevBtn.addEventListener("click", () => go(-1));
+      nextBtn.addEventListener("click", () => go(1));
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
 
     /* =========================================================
        Scroll reveal（軽めのふわっと表示）

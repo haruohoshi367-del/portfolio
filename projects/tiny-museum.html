@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アートプラットフォームの開発（小さな美術館） | 星 晴男 Portfolio</title>
+  <meta name="description" content="美大生・若手作家と企業・個人をつなぐアート事業「小さな美術館」の公式HPとアーティストプラットフォームの開発。" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="article">
+      <a class="back" href="../#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        制作物一覧へ戻る
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== タイトル ===== -->
+    <header class="intro">
+      <div class="article reveal">
+        <span class="eyebrow">PROJECT</span>
+        <h1 class="intro__title">アートプラットフォームの開発</h1>
+        <div class="intro__tags">
+          <span class="tag">Web開発</span><span class="tag">企画・設計</span>
+        </div>
+        <div class="intro__actions">
+          <a class="btn btn--primary" href="https://www.nanimono-art.jp/" target="_blank" rel="noopener noreferrer">
+            サイトを見る
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>
+            <span class="sr-only">（新しいタブで開きます）</span>
+          </a>
+        </div>
+        <div class="cover">
+          <img src="https://www.nanimono-art.jp/images/ogp.jpg" alt="小さな美術館のロゴ" width="1200" height="630" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <div class="article">
+      <!-- ===== 概要 ===== -->
+      <section class="block reveal" aria-labelledby="h-overview">
+        <h2 class="block__title" id="h-overview">概要</h2>
+        <p>美大生・若手作家と企業・個人をつなぐアート事業「小さな美術館」の、公式HPとアーティストプラットフォームです。</p>
+        <dl class="facts">
+          <div><dt>運営</dt><dd>合同会社なにもの（小さな美術館）</dd></div>
+          <div><dt>担当</dt><dd>公式HPとアーティストプラットフォームの企画・設計から実装まで</dd></div>
+          <div><dt>構成</dt><dd>公式HP（企業・個人向けの事業紹介と問い合わせ）／アーティストプラットフォーム（作家の登録・作品管理・案件応募、運営の管理機能）</dd></div>
+        </dl>
+      </section>
+
+      <!-- ===== 背景・課題 ===== -->
+      <section class="block reveal" aria-labelledby="h-background">
+        <h2 class="block__title" id="h-background">背景・課題</h2>
+        <ul class="list">
+          <li>事業の公式HPが存在していなかったため、事業紹介と問い合わせの窓口として新しく制作しました。</li>
+          <li>作家情報・作品情報・ポートフォリオを、Google Driveの別々のファイルで管理していたため、情報の確認や更新が煩雑になっていました。</li>
+          <li>この課題を解決するため、作家と運営が同じ情報を一元管理できるプラットフォームを開発しました。</li>
+        </ul>
+      </section>
+
+      <!-- ===== 工夫した点 ===== -->
+      <section class="block reveal" aria-labelledby="h-points">
+        <h2 class="block__title" id="h-points">工夫した点</h2>
+        <ul class="points">
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">1</span><h3 class="point__title">作家情報を一元登録・編集</h3></div>
+            <p>作家は自分のプロフィール・作品・ポートフォリオを、プラットフォーム上でまとめて登録・編集できます。</p>
+            <p>別々のファイルに分かれていた情報を作家ごとに1か所へ集め、本人が更新できる形にすることで、運営が複数のファイルを行き来して確認・転記する手間をなくすことを狙いました。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">2</span><h3 class="point__title">運営による案件募集</h3></div>
+            <p>運営はプラットフォーム上で案件を作成し、募集期間・報酬・募集人数・場所・ジャンル・資料などを設定して公開できます。</p>
+            <p>案件ごとに同じ項目で条件をそろえて掲載することで、作家が案件同士を比べやすく、運営も募集と応募を同じ場所で管理できるようにしました。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">3</span><h3 class="point__title">登録済みの作品を選んで応募</h3></div>
+            <p>作家は案件に応募するとき、登録済みの作品の中から出展・提案する作品を選べます。</p>
+            <p>応募のたびに作品の画像や情報を送り直す必要がなく、運営側も応募と作品情報が結びついた状態で確認できるようにするためです。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">4</span><h3 class="point__title">公式HPとプラットフォームの役割分離</h3></div>
+            <p>公式HPは企業・個人からの問い合わせ窓口、プラットフォームは作家の登録・応募の場として、入口と導線を分けました。</p>
+            <p>HPのヘッダーには「美大生はこちら」の入口を置き、利用者ごとに必要な情報と操作だけが届くようにしています。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">5</span><h3 class="point__title">作家・運営双方の情報管理と業務効率</h3></div>
+            <p>作家は作品ごとに、ECサイトでの販売委託の可否を登録できます。運営は管理画面で、作品・応募・ユーザーを一覧で確認できます。</p>
+            <p>作家が入力した情報をそのまま運営が使えるようにし、双方の確認や連絡の手間を減らすことを重視しました。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 結果・学び ===== -->
+      <section class="block reveal" aria-labelledby="h-results">
+        <h2 class="block__title" id="h-results">結果・学び</h2>
+        <h3 class="block__sub">結果</h3>
+        <ul class="list">
+          <li>公式HPを公開し、事業紹介と企業・個人からの問い合わせの窓口を用意しました。</li>
+          <li>作家の新規登録から、プロフィール・作品の登録、案件への応募までを、プラットフォーム上で行えるようにしました。</li>
+        </ul>
+        <h3 class="block__sub">学び</h3>
+        <ul class="list">
+          <li>企業・個人の依頼主、作家、運営と立場の違う利用者がいるため、「誰のための画面か」を先に決めてから導線を設計することが重要だと学びました。</li>
+          <li>業務の課題（情報の分散）から機能を考えることで、作る機能の優先順位を決めやすくなりました。</li>
+        </ul>
+      </section>
+
+      <!-- ===== 今後の展望 ===== -->
+      <section class="block reveal" aria-labelledby="h-future">
+        <h2 class="block__title" id="h-future">今後の展望</h2>
+        <ul class="list">
+          <li>作家登録・作品登録・問い合わせの導線を改善する。</li>
+          <li>現在STORESで運用しているECを、将来的に自社ECへ移行する。</li>
+          <li>作家が登録作品のEC掲載・非掲載をボタン操作で選べる仕組みを作り、現在スタッフが行っている商品登録の作業を効率化する。</li>
+        </ul>
+        <div class="callout">
+          <p class="callout__title">現在の状況</p>
+          <p>現在は、作家が作品ごとに「ECサイトでの販売委託の可否」を登録し、STORESへの商品登録はスタッフが行っています。自社ECへの移行と、掲載・非掲載の切り替えはこれからの構想です。</p>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="ページ移動">
+        <a class="btn" href="../#projects">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          制作物一覧へ戻る
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="article">© 2026 Haruo Hoshi. All rights reserved.</div>
+  </footer>
+
+  <script src="project.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サウナの「ととのう」状態を生体情報から数値的に解明 | 星 晴男 Portfolio</title>
+  <meta name="description" content="大学1年次のゼミ（福原ゼミ）でのポスター発表研究。サウナ入浴時の「ととのう」状態を、脳波（Muse 2）と心拍数のデータから可視化・分析しました。" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="article">
+      <a class="back" href="../#projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        制作物一覧へ戻る
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== タイトル ===== -->
+    <header class="intro">
+      <div class="article reveal">
+        <span class="eyebrow">PROJECT</span>
+        <h1 class="intro__title">サウナの「ととのう」状態を生体情報から数値的に解明</h1>
+        <div class="intro__tags">
+          <span class="tag">脳波解析</span><span class="tag">データ分析</span><span class="tag">ヒートマップ</span>
+        </div>
+        <div class="intro__actions">
+          <a class="btn btn--primary" href="../zemi2.pdf" target="_blank" rel="noopener noreferrer">
+            資料（PDF）を見る
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>
+            <span class="sr-only">（新しいタブで開きます）</span>
+          </a>
+        </div>
+        <div class="cover">
+          <img src="../images/sauna_research.webp" alt="サウナの桶と、脳波・心拍の波形を描いた研究のイメージイラスト" width="1200" height="676" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <div class="article">
+      <!-- ===== 概要 ===== -->
+      <section class="block reveal" aria-labelledby="h-overview">
+        <h2 class="block__title" id="h-overview">概要</h2>
+        <p>大学1年次のゼミ（福原ゼミ）でのポスター発表研究です。サウナ入浴時の「ととのう」状態を、脳波（Muse 2）と心拍数のデータから可視化・分析し、サウナの前後と外気浴中で生体情報がどう変わるかを調べました。</p>
+        <dl class="facts">
+          <div><dt>被験者</dt><dd>大学生1名</dd></div>
+          <div><dt>手順</dt><dd>サウナ（10分）→ 水風呂 → 外気浴（5分）を1セットとし、3回繰り返す</dd></div>
+          <div><dt>測定機器</dt><dd>Muse 2（ヘッドバンド型の脳波計）、スマートウォッチ（心拍数）</dd></div>
+          <div><dt>測定タイミング</dt><dd>サウナに入る前（1分）・サウナ直後（1分）・外気浴中（5分）</dd></div>
+        </dl>
+        <div class="callout">
+          <p class="callout__title">脳波の帯域について</p>
+          <p>脳波は周波数ごとに Delta・Theta・Alpha・Beta・Gamma の帯域に分けられ、一般に次のような状態と関連づけて説明されます。本研究では、各帯域がどれだけ優勢だったかの割合を比べました。</p>
+          <ul class="list">
+            <li><strong>Delta：</strong>深い眠り、覚醒度が低い状態</li>
+            <li><strong>Theta：</strong>うとうと、半覚醒</li>
+            <li><strong>Alpha：</strong>リラックス、安静、落ち着き</li>
+            <li><strong>Beta：</strong>注意、集中、緊張</li>
+            <li><strong>Gamma：</strong>高次の認知、複数の情報の統合</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 背景・課題 ===== -->
+      <section class="block reveal" aria-labelledby="h-background">
+        <h2 class="block__title" id="h-background">背景・課題</h2>
+        <p>ストレスや睡眠不足が身近な課題となるなか、サウナ入浴後の「ととのう」と呼ばれるリラックス状態が注目されています。一方で、「ととのう」は主観的な感覚として語られることが多く、脳波や自律神経の指標による定量的な研究は、まだ少しずつ進められている段階です。</p>
+        <p>そこで本研究では、「ととのう」状態を脳波や心拍数などの生体情報から客観的に可視化し、その変化の過程を捉えることを目指しました。</p>
+      </section>
+
+      <!-- ===== 工夫した点 ===== -->
+      <section class="block reveal" aria-labelledby="h-points">
+        <h2 class="block__title" id="h-points">工夫した点</h2>
+        <ul class="points">
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">1</span><h3 class="point__title">脳波と心拍数を組み合わせて測定</h3></div>
+            <p>脳波（Muse 2）と心拍数（スマートウォッチ）を同じタイミングで記録しました。</p>
+            <p>主観的な「ととのう」を、脳の状態と体の反応という2つの側面から見るためです。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">2</span><h3 class="point__title">外気浴中も含めた3時点で比較</h3></div>
+            <p>測定はサウナの前と直後だけでなく、外気浴中にも行いました。</p>
+            <p>「ととのう」は一般にサウナの後の休憩中に感じるとされるため、前後の比較だけでは捉えられない変化を見るためです。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">3</span><h3 class="point__title">帯域の割合をヒートマップで可視化</h3></div>
+            <p>5つの帯域×3つの時点の割合を、1枚のヒートマップにまとめました。</p>
+            <p>数値の表だけでは分かりにくい「どの時点で、どの帯域が優勢か」を、色の濃さで一目で比べられるようにするためです。</p>
+          </li>
+          <li class="point">
+            <div class="point__head"><span class="point__num" aria-hidden="true">4</span><h3 class="point__title">サウナ施設で使える機器を選択</h3></div>
+            <p>実験室ではなくサウナ施設で測るため、頭に巻くだけで使えるヘッドバンド型の脳波計 Muse 2 と、腕に着けるスマートウォッチを使いました。</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 結果・学び ===== -->
+      <section class="block reveal" aria-labelledby="h-results">
+        <h2 class="block__title" id="h-results">結果・学び</h2>
+        <p>今回の測定（1名）では、次のような傾向が見られました。</p>
+        <ul class="list">
+          <li><strong>サウナの前：</strong>Alpha波が66.51％と優勢で、Delta波（14.29％）・Beta波（14.17％）も一定の割合で見られました。</li>
+          <li><strong>サウナ直後：</strong>Delta波が94.15％まで増え、Alpha波（3.75％）は大きく減り、Beta波・Gamma波は見られなくなりました。</li>
+          <li><strong>外気浴中：</strong>Delta波は76.23％と高いまま、Alpha波が15.88％まで戻り、Theta波・Gamma波もわずかに増えました。</li>
+          <li><strong>心拍数：</strong>サウナ直後に上がり、外気浴中には下がる傾向が見られました。</li>
+          <li>サウナ直後に予想していた Beta波の一時的な増加は見られませんでした。</li>
+        </ul>
+        <div class="figures">
+          <figure class="figure">
+            <button type="button" class="figure__frame" data-caption="条件ごとの脳波帯域の割合（ヒートマップ）" aria-label="脳波のヒートマップを拡大表示">
+              <img src="../images/sauna_heatmap.webp" alt="サウナの前・直後・外気浴中の3条件で、Delta・Theta・Alpha・Beta・Gammaの各帯域の割合を色の濃さで示したヒートマップ" width="900" height="658" loading="lazy" decoding="async" />
+              <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+            </button>
+            <figcaption><b>脳波のヒートマップ：</b>条件ごとの各帯域の割合（％）</figcaption>
+          </figure>
+          <figure class="figure">
+            <button type="button" class="figure__frame" data-caption="条件ごとの平均心拍数" aria-label="心拍数のグラフを拡大表示">
+              <img src="../images/sauna_heart_rate.webp" alt="サウナの前・直後・外気浴中の平均心拍数を結んだ折れ線グラフ。直後に上がり、外気浴中に下がっている" width="900" height="586" loading="lazy" decoding="async" />
+              <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+            </button>
+            <figcaption><b>心拍数の変化：</b>条件ごとの平均心拍数（bpm）</figcaption>
+          </figure>
+        </div>
+        <p class="after-figures">ポスターでは、外気浴中に Alpha波などが戻り始める変化を、「ととのう」が「リラックスと覚醒のバランスが整っていく状態」である可能性として考察しました。</p>
+
+        <div class="callout">
+          <p class="callout__title">研究の限界</p>
+          <p>この結果は1名・1回の実験で見られた傾向であり、「ととのう」の仕組みや、サウナが脳や自律神経に与える影響を医学的に示すものではありません。主に次の限界があります。</p>
+          <ul class="list">
+            <li>被験者が1名のため、個人差や再現性を確かめられていない</li>
+            <li>各時点の測定が1〜5分と短い</li>
+            <li>Muse 2 は医療用ではない一般向けの脳波計で、発汗や体の動きの影響を受けうる</li>
+            <li>統計的な検定による検証や、「ととのった」という主観的な感覚の評価は含まれていない</li>
+          </ul>
+        </div>
+
+        <h3 class="block__sub">学び</h3>
+        <ul class="list">
+          <li>主観的な感覚を数値で捉えるには、測定する時点や時間、被験者の数、主観評価との対応づけまで含めて実験を設計する必要があると学びました。</li>
+          <li>予想（Beta波の増加）と違う結果が出たことで、仮説をそのまま結論にせず、データが示す範囲で考察する大切さを実感しました。</li>
+        </ul>
+      </section>
+
+      <!-- ===== 今後の展望 ===== -->
+      <section class="block reveal" aria-labelledby="h-future">
+        <h2 class="block__title" id="h-future">今後の展望</h2>
+        <p>被験者や測定の回数を増やし、心拍の情報や「ととのった」という主観的な評価と組み合わせて分析することで、今回見られた傾向がほかの人や別の日にも見られるかを確かめたいと考えています。</p>
+      </section>
+
+      <!-- ===== 画面・資料 ===== -->
+      <section class="block reveal" aria-labelledby="h-shots">
+        <h2 class="block__title" id="h-shots">画面・資料</h2>
+        <div class="doc">
+          <button type="button" class="doc__frame" data-full="../images/sauna_poster_full.webp" data-caption="発表ポスター" aria-label="発表ポスターを拡大表示">
+            <img src="../images/sauna_poster.webp" alt="発表ポスター「サウナ利用における『ととのう』状態の生理学的情報から数値的解明」。背景・目的、実験方法、結果、まとめ、参考文献の構成" width="900" height="1275" loading="lazy" decoding="async" />
+            <span class="shot__badge" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>拡大</span>
+          </button>
+          <div class="doc__text">
+            <p class="slide-text__num">POSTER</p>
+            <h3 class="slide-text__title">ゼミの発表ポスター</h3>
+            <p>背景・目的、実験方法、結果（脳波のヒートマップと心拍数のグラフ）、まとめ、参考文献を1枚にまとめたポスターです。画像を押すと拡大して見られます。</p>
+            <a class="btn" href="../zemi2.pdf" target="_blank" rel="noopener noreferrer">
+              PDFを開く
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg>
+              <span class="sr-only">（新しいタブで開きます）</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="ページ移動">
+        <a class="btn" href="../#projects">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          制作物一覧へ戻る
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="article">© 2026 Haruo Hoshi. All rights reserved.</div>
+  </footer>
+
+  <!-- 拡大表示 -->
+  <dialog class="lightbox" aria-label="画像の拡大表示">
+    <button type="button" class="lightbox__close" aria-label="閉じる">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" />
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="project.js"></script>
+</body>
+</html>
